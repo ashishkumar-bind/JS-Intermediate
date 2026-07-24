@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+  <head>
+    <title>DOM EVENTS</title>
+    <style>
+      button {
+        background-color: #04aa6d;
+        border: none;
+        color: white;
+        padding: 15px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: rgb(215, 51, 221);
+      }
+    </style>
+  </head>
+  <body>
+    <button onclick="Btn()">Click</button>
+    <hr />
+    <!-- ------------------------------------------------- -->
+    <!-- change the text of a paragraph when a button is clicked -->
+    <p id="para">
+      Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aperiam, eius.
+    </p>
+    <button onclick="changetxt()">Update</button>
+    <hr />
+    <!-- Change the background color of the page using a click event. -->
+    <button onclick="changecolor()">Change Background</button>
+    <hr />
+    <!-- Display today’s date when a button is clicked. -->
+    <button onclick="newDate()">Date</button>
+    <p id="date"></p>
+
+    <hr />
+    <!-- Increase a number displayed on the page every time a button is clicked. -->
+    <h2 id="count">0</h2>
+    <button onclick="increase()">Click Me</button>
+    <hr />
+    <!-- show the hidden paragraph  -->
+    <p id="text" style="display: none;">Double click on button to Show Text</p>
+    <button id="hideBtn">Show</button>
+
+    <script>
+      function Btn() {
+        alert("button is click");
+      }
+
+      let para = document.getElementById("para");
+      function changetxt() {
+        para.innerText = "This is update content";
+      }
+
+      function changecolor() {
+        document.body.style.backgroundColor = "lightblue";
+      }
+
+      function newDate() {
+        let today = new Date();
+        document.getElementById("date").innerHTML = today;
+      }
+
+      let count = 0;
+      function increase() {
+        count++;
+        document.getElementById("count").innerHTML = count;
+      }
+
+      let isVisible = false; // pehle hidden
+
+      document.getElementById("hideBtn").addEventListener("click", function () {
+        let text = document.getElementById("text");
+
+        if (isVisible) {
+          text.style.display = "none";
+        } else {
+          text.style.display = "block";
+        }
+
+        isVisible = !isVisible;
+      });
+    </script>
+  </body>
+</html>

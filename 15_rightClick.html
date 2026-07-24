@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="myDiv" style="width: 200px; height: 150px;background-color: lightgray;">Right click me</div>
+
+    <div id="contextMenu"
+        style="position: absolute;display: none;background-color: white; border:1px solid;padding: 10px;">
+        <div>Option 1</div>
+        <div>Option 2</div>
+        <div>Option 3</div>
+    </div>
+
+    <script>
+        const myDiv = document.getElementById("myDiv");
+        const menu = document.getElementById("contextMenu");
+
+        myDiv.addEventListener("contextmenu", function (e) {
+            e.preventDefault(); // stop default menu
+
+            menu.style.display = "block";
+            menu.style.left = e.pageX + "px";
+            menu.style.top = e.pageY + "px";
+        });
+
+        // Hide menu on click anywhere else
+        document.addEventListener("click", function () {
+            menu.style.display = "none";
+        });
+    </script>
+</body>
+
+</html>

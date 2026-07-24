@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- parent -->
+    <ul id="list">
+        <!-- children -->
+        <li>Html</li>
+        <li>Css</li>
+        <!-- <li>JavaScript</li> -->
+        <li>Bootstrap</li>
+        <li>React Js</li>
+    </ul>
+
+
+    <script>
+        let list = document.getElementById("list")
+        let item = document.createElement("li")
+        item.textContent = "JavaScript";
+        // target position
+        // let position = list.firstElementChild;
+        // let position = list.lastElementChild;
+        // console.log(position)
+        // item you want to add, targeted position
+        // list.insertBefore(item, position)
+
+        // target bootstrap - middle child
+        // nextElementSibling  - if target from firstElementChild
+        // previousElementSibling - if target from lastElementChild
+
+        // let position = list.firstElementChild.nextElementSibling;      
+        // let position = list.lastElementChild.previousElementSibling;
+        console.log(position)
+        list.insertBefore(item, position)
+
+        // let position = list.children[2]
+        // console.log(position)
+        // list.insertBefore(item, position)
+
+
+
+    </script>
+
+</body>
+
+
+</html>
+<!-- 
+insertBefore()
+
+access children ->
+firstElementChild 
+lastElementChild
+
+-->

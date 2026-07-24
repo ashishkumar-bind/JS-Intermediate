@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button {
+            background-color: #04AA6D;
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- alert -> button was clicked -->
+    <button onclick="handleClick()">Click Button</button>
+    <button id="btn">Double Click Button</button>
+    <hr>
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2RgoNrHq5hpbqCfDLHT40jaHr65jZK9ciKA&s" alt=""
+        height="200px" width="250px" id="image">
+    <br>
+    <button onclick="changeImg()">Change Image</button>
+
+    <hr>
+    <h2 id="heading">This is a simple heading </h2>
+    <button id="chngClr">Change color</button>
+
+    <hr>
+    <p id="para">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum, laborum.</p>
+    <button onclick="handleUpdate()">Update Content</button>
+
+    <hr>
+    <!-- When click on Add Item button, "React" should be added in given list -->
+    <ul id="list">
+        <li>Html</li>
+        <li>Css</li>
+        <li>JavaScript</li>
+        <li>Bootstrap</li>
+        <!-- <li>React</li> -->
+    </ul>
+    <button onclick="addItem()">Add Item</button>
+
+    <script>
+        function handleClick() {
+            alert("Button was clicked...")
+        }
+        // ---------------------------------------- //
+        let btn = document.getElementById("btn");
+        btn.addEventListener("dblclick", function () {
+            alert("Double click event is working")
+        })
+
+        // ---------------------------------------- //
+        let image = document.getElementById("image")
+        function changeImg() {
+            image.src = "https://img.freepik.com/free-photo/beautiful-lake-mountains_395237-44.jpg?semt=ais_hybrid&w=740&q=80"
+        }
+
+        // -------------------------------------------- //
+        let chngClr = document.getElementById("chngClr")
+        let heading = document.getElementById("heading")
+        chngClr.addEventListener("click", function () {
+            heading.style.color = "blue"
+        })
+
+        // ------------------------------------------------------------------ //
+        let para = document.getElementById("para")
+        function handleUpdate() {
+            para.innerText = "Updated Text"
+        }
+
+        // ---------------------------------------------------- //
+        // take a button, when click on button -> change text color and backgroundcolor of the button
+
+        // ----------------------------------------------------------------- //
+        let list = document.getElementById("list")
+        function addItem() {
+            let li = document.createElement("li")
+            li.textContent = "React Js";
+            list.appendChild(li)
+        }
+
+    </script>
+</body>
+
+</html>
+<!-- 
+button -> click(normal,right,double click)
+form -> submit
+input -> input,change
+dropdown -> change
+
+DOM event List
+
+
+How to add events in elements
+
+1. inline -> onclick=handleClick() , oninput,onchange
+2. in script -> target element -> addEventListener("click",callbackfunction)
+-->

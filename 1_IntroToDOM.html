@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button {
+            background-color: #04AA6D;
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        img {
+            height: 200px;
+            width: 250px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Introduction to DOM in JavaScript</h2>
+    <h3 id="heading">This is a simple heading</h3>
+    <p class="para">1. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis possimus ab officia saepe dolores
+        facilis
+        debitis deleniti. Cumque quis aliquid, atque nostrum molestiae, perspiciatis unde nobis odio at, eius harum.</p>
+    <p class="para">2. Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat, similique error expedita
+        provident libero
+        minus sequi porro itaque quo accusamus! Esse quis veritatis vitae! Accusamus dolorum molestias ad in eligendi.
+    </p>
+    <h3>This is a card heading</h3>
+    <p class="paragraph">4. Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet deserunt aut excepturi.
+        Ullam unde officiis
+        ex mollitia eligendi accusamus ratione! Iusto dolorum doloremque eum modi provident tenetur illum eveniet
+        voluptatum.</p>
+    <img src="https://media.istockphoto.com/id/1403500817/photo/the-craggies-in-the-blue-ridge-mountains.jpg?s=612x612&w=0&k=20&c=N-pGA8OClRVDzRfj_9AqANnOaDS3devZWwrQNwZuDSk="
+        alt="" class="image">
+    <img src="https://img.freepik.com/free-photo/beautiful-lake-mountains_395237-44.jpg?semt=ais_hybrid&w=740&q=80"
+        alt="" class="image">
+    <br>
+    <button id="btn">Click Button</button>
+    <ul class="list1">
+        <li>Html</li>
+        <li>Css</li>
+        <li>JavaScript</li>
+    </ul>
+    <ul>
+        <li>Express</li>
+        <li>Node</li>
+        <li>Mongo</li>
+    </ul>
+
+    <script>
+        // ID SELECTOR
+        let heading = document.getElementById("heading");
+        console.log(heading)
+        heading.innerText = "This is the new content of heading.";
+
+        // CLASS SELECTOR
+        let para = document.getElementsByClassName("para")
+        console.log(para)
+        // para[0].innerText = "New Paragraph....1"
+        // para[1].innerText = "New Paragraph....2"
+        for (let i = 0; i < para.length; i++) {
+            para[i].innerHTML = "<h4>This is the contents of para using Dom...</h4>"
+        }
+
+        // QUERY SELECTOR
+        let image = document.querySelector(".image");
+        console.log(image)
+        image.src = "https://cdn.pixabay.com/photo/2018/01/14/23/12/nature-3082832_1280.jpg" // new image link
+
+        let btn = document.querySelector("#btn")
+        btn.innerText = "New Button"
+    
+
+        // ELEMENT SELECTOR
+        let heading2 = document.getElementsByTagName("h2")
+        console.log(heading2)
+        // heading[0].innerText
+
+        // QUERYSELECTORALL
+        // let listItems = document.querySelectorAll("li")
+        // console.log(listItems)
+
+        let listItems = document.querySelectorAll(".list1 li")
+        console.log(listItems)
+
+
+
+    </script>
+
+</body>
+
+</html>
+<!-- 
+----------------------------
+DOM: Document Object Model
+----------------------------
+Document - html
+Document is an object
+
+When your webpage is loaded browser create a document object model(Dom tree)
+The DOM is a programming interface that allows javascript to access and manipulate HTML and CSS
+
+button -> html
+functionality -> js
+manipulate -> update/add/delete
+
+to add interactivity/behaviour/functionality in your webpage
+
+main node - document
+
+img
+button
+when button is clicked image will be change
+
+how to target elements?
+1. id selector - document.getElementById("id")
+2. class selector - document.getElementsByClassName("class") - return array
+3. element selector - document.getElementsByTagName("button") - return array
+4. query selector - document.querySelector("#id ||.class") - target first match class element
+5. query selectorAll - document.querySelectorAll(".class || .list li || li") - target all class elements
+
+follow 3 steps:
+1. target element - using selectors
+2. store that element in js variable
+3. manipulation
+
+text update -> innerText
+text+element -> innerHTML
+-->

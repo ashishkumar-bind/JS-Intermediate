@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button {
+  background-color: green;
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+  /* display: block; */
+  
+}
+    </style>
+</head>
+<body>
+    <!-- 36 -->
+
+    <!-- <button onclick="showAlert()">Click Me</button> -->
+    <button id="myBtn">Click Me</button>
+
+    <!-- 37 -->
+     <p id="text">This is old text</p>
+
+     <button id="btn1">Change Text</button>
+
+     <!-- 38 -->
+     <div id="box" style="width:200px; height:200px; background-color:lightgray;">
+      Hover over me
+      </div>
+
+     
+
+     <!-- 39 -->
+
+     <input type="text" id="inputBox" placeholder="Type something...">
+
+      <p id="output">Your text will appear here</p>
+
+     <!-- 40 -->
+
+     <input type="text" id="inputBox" placeholder="Click and then click outside">
+
+     <script>
+         
+        let btn = document.getElementById("myBtn");
+
+         btn.addEventListener("click", function() {
+          alert("Button clicked!");
+          });
+
+        //................................................................//
+
+       let btn1 = document.getElementById("btn1");
+       let para = document.getElementById("text");
+
+       btn1.addEventListener("click", function() {
+       para.textContent = "This is new text!";
+       });
+
+        //................................................................//
+
+        let box = document.getElementById("box");
+
+        box.addEventListener("mouseover", function() {
+         box.style.backgroundColor = "blue";
+         });
+
+         //................................................................//
+
+         let input = document.getElementById("inputBox");
+         let output = document.getElementById("output");
+
+         input.oninput = function() {
+         output.textContent = input.value;
+         };
+
+         
+         //................................................................//
+
+          let input = document.getElementById("inputBox");
+
+          input.addEventListener("blur", function() {
+          alert("Input field lost focus!");
+          });
+
+     </script>
+</body>
+</html>
+<!-- section:1 
+
+//1
+onclick
+
+//2
+keydown
+
+
+
+//3
+onchange
+
+//4
+onmouseover
+
+//5
+addEventListener()
+
+//6
+onsubmit
+
+//7
+keyup
+
+//8
+clicked element
+
+
+//9
+oncontextmenu
+
+//10
+onfocus
+
+//11
+onblur
+
+//12
+ondblclick
+
+//13
+onload
+
+//14
+oninput
+
+//15
+onmousedown
+
+//16
+both a & b
+
+//17
+onscroll
+
+//18
+pageX
+
+//19
+onpaste
+
+//20
+onselect
+
+//section:2
+
+//21
+DOM events are actions that happen on a webpage which JavaScript can detect and respond to.
+Example: click,dblclick,submit etc.
+
+//22
+
+onclick:Only one handler can be attached at a time.
+overwrites previous handlers
+
+addEventListener()
+
+can attach multiple event handlers
+more flexible and widely used
+
+//23
+
+It refers to the actual element that triggered the event.
+
+E.g:If you click a btn inside div,event.target=button
+
+//24
+
+It refers to the element on which the event listener is atached.
+
+E.g:If listener is on a div but you click a button inside it.
+
+event.target ------button 
+ event.currentTarget---------div
+
+ //25
+
+ It prevent the default behavior of the browser.
+ Eg:Prevent form submission
+ 
+ //26
+
+ oninput:
+
+ Fires immediately while typing
+ Real time updates
+
+ onchange:
+ Fires after input loses focus
+ only when value has changed
+
+ //27
+
+ Keyboard events occur when a user interact with the keyboard.
+
+ keydown--------key is pressed
+ keyup-----------key is released
+ keypress-------key is pressed

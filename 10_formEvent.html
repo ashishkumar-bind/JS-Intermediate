@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h3>Submit Event</h3>
+    <form id="myForm">
+        <input type="text" id="username" name="username" placeholder="Enter Username">
+        <!-- <button type="submit">Submit</button> -->
+        <input type="submit">
+    </form>
+    <p id="result"></p>
+
+    <script>
+        let myForm = document.getElementById("myForm")
+        let result = document.getElementById("result")
+        myForm.addEventListener("submit", function (e) {
+            e.preventDefault(); // prevent(stop) form from submitting to server
+            const username = e.target.username.value;
+            result.textContent = "Submitted username: " + username
+
+        })
+    </script>
+</body>
+
+</html>

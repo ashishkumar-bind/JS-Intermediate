@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button {
+            background-color: #008CBA;
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="btn1">Mouse Over/Mouse Out</button>
+    <button id="btn2">Mouse Down/Mouse Up</button>
+
+    <script>
+        let btn = document.getElementById("btn1")
+        btn.addEventListener("mouseover", function () {
+            console.log("Mouse over is activated")
+        })
+        btn.addEventListener("mouseout", function () {
+            console.log("Mouse out is actiavted")
+        })
+
+        let btn2 = document.getElementById("btn2")
+        btn2.addEventListener("mousedown", function () {
+            btn2.innerText = "Mouse button is held down"
+        })
+        btn2.addEventListener("mouseup", function () {
+            btn2.innerText = "You released the mouse button"
+        })
+
+
+
+    </script>
+</body>
+
+</html>

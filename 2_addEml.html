@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="myDiv">
+        <h2>Introduction to AppendChild Method</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatem aliquam corporis doloribus adipisci,
+            exercitationem quia esse voluptate praesentium, sapiente dicta incidunt, accusantium reprehenderit! Illo
+            odio quas cupiditate fugiat, velit nam.</p>
+        <!-- <h3>Property is working properly....</h3> -->
+    </div>
+
+    <hr>
+    <ul id="list">
+        <li>Html</li>
+        <li>Css</li>
+        <li>JavaScript</li>
+        <!-- <li>React</li> -->
+    </ul>
+    <hr>
+    <table id="myTable" border="1">
+        <tr>
+            <th>Name</th>
+            <th>age</th>
+        </tr>
+        <tr>
+            <td>John</td>
+            <td>25</td>
+        </tr>
+        <!-- <tr>
+            <td>Alice</td>
+            <td>26</td>
+        </tr> -->
+    </table>
+
+    <script>
+        let myDiv = document.getElementById("myDiv");
+        let heading = document.createElement("h3");
+        console.log(heading)
+        heading.textContent = "Properties are working properly....";
+        myDiv.appendChild(heading)
+
+        // --------------------------------------------------------------- //
+        let list = document.getElementById("list")
+        let li = document.createElement("li")
+        console.log(li)
+        li.textContent = "React";
+        list.appendChild(li)
+
+        // ------------------------------------------------------------- // 
+        let myTable = document.getElementById("myTable")
+        let row = document.createElement("tr")
+        let td1 = document.createElement("td")
+        td1.textContent = "Alice"
+        let td2 = document.createElement("td")
+        td2.textContent = 24;
+        row.appendChild(td1)
+        row.appendChild(td2)
+        myTable.appendChild(row)
+
+        // ------------------------------------------------------------- //
+
+        // 1. Create and Add a Paragraph
+        // create a <p> element with text: "Hello DOM" and append it inside <body>
+
+        // 2. Create a Heading
+        // Create an <h2> element with text: "Welcome to JavaScript" and add it inside <div id="container">
+
+        // 3. Change Text of a <p> tag: "old text" -> "New Text"
+
+        // 4. Create List Item: Create <li> element with text "Apple" and append it inside
+
+    </script>
+
+</body>
+
+</html>
+<!-- 
+1. target element
+2. store that element in js variable
+3. add element -> li,h1,...h6,img,table
+first we need to create an element - document.createElement("button");
+to check clg
+to add content -> textContent = "new content";
+to add in document -> appendChild(newElm)
+appendChild insert in last index
+-->

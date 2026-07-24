@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Simple Form Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 6px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            display: none;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 8px;
+            width: 100%;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <form id="myForm">
+        <h3>Login</h3>
+
+        <input type="text" id="name" placeholder="Enter name" />
+        <div class="error" id="nameError">Name is required</div>
+
+        <input type="text" id="email" placeholder="Enter email" />
+        <div class="error" id="emailError">Invalid email</div>
+        <div class="error" id="emailError"></div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        let form = document.getElementById("myForm")
+        let nameInput = document.getElementById("name")
+        let emailInput = document.getElementById("email")
+        let nameError = document.getElementById("nameError")
+        let emailError = document.getElementById("emailError")
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            let valid = true;
+
+            // Name validation
+            if (nameInput.value === "") {
+                nameError.style.display = "block";
+                valid = false;
+            } else {
+                nameError.style.display = "none"
+            }
+
+            // Email validation
+            if (emailInput.value === "") {
+                emailError.innerText = "Email is required";
+                emailError.style.display = "block";
+                valid = false
+            } else if (!emailInput.value.includes("@")) {
+                emailError.innerText = "Invalid Email";
+                emailError.style.display = "block";
+                valid = false
+            } else {
+                emailError.style.display = "none"
+            }
+
+            if (valid) {
+                alert("Form submitted successfully..")
+                form.reset()
+            }
+        })
+    </script>
+
+</body>
+<!-- 
+If email address is blank -> Email is required
+If @ is missing -> Invalid Email
+
+submit event
+-->

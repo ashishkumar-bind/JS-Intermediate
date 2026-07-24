@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      button {
+        background-color: #04aa6d;
+        border: none;
+        color: white;
+        padding: 15px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <h2 id="heading">This is the Dom</h2>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi modi
+        inventore quaerat eos. Eaque, officiis voluptatibus voluptatem soluta
+        consequuntur laboriosam quod ea assumenda culpa exercitationem optio
+        necessitatibus deserunt neque, magnam dolor? Recusandae natus illo
+        quisquam neque advel temporibus, nobis officiis nesciunt sint sapiente
+        quod necessitatibus est repellendus beatae voluptates.
+      </p>
+      <ul id="list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JAVASCRIPT</li>
+        <li>REACT.JS</li>
+      </ul>
+    </div>
+
+    
+
+    <script>
+      
+
+
+      let list = document.getElementById("list");
+      let item = document.createElement("li");
+      // item.textContent = "Node.js";
+      // let position = list.lastElementChild.previousElementSibling;
+      // console.log(position)
+      // list.insertBefore(item, position)
+
+      list.removeChild(list.children[2])
+
+      let heading = document.getElementById("heading")
+      heading.innerText = "This is the updated text in the heading tag."
+      heading.style.cssText = "background-color:green;color:white;"
+    </script>
+  </body>
+</html>
+
+<!-- 1. create a paragraph inside a div container
+2. you have 4 list items insert item in 2nd last position
+3. change heading text and background color
+4. you have 4 list items, remove a list item 3 from an unordered list -->

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p class="para">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt soluta optio cum harum magni at dolor eligendi distinctio suscipit. Molestias repudiandae aspernatur veritatis incidunt recusandae sequi iure cum suscipit! Officiis consequuntur recusandae laboriosam at placeat exercitationem 
+        fuga delectus sint! Perspiciatis modi alias laborum, sed distinctio non eum quam nobis quis!</p>
+        <p class="para">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ipsa at incidunt rerum doloremque quo! Quia, nulla! Nostrum animi fuga, maiores illum ipsa aspernatur voluptatum ipsum porro deleniti atque officiis tempore quos.
+             Alias non reprehenderit blanditiis consequatur voluptates eveniet dignissimos eligendi.</p>
+
+        <script>
+            let para = document.getElementsByClassName("para");
+            console.log(para);
+            // para[0].innerText = "Hi, name is Ashish kumar belongs to bhadohi";
+            // para[1].innerText = "New Paragraph....2"
+
+             for (let i = 0; i < para.length; i++) {
+            para[i].innerHTML = "<h4>This is the contents of para using Dom...</h4>"
+        }
+            
+        </script>
+</body>
+
+</html>

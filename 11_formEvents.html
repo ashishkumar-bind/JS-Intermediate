@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="">
+        <h3>Focus & Blur Events</h3>
+        <label for="username">Username</label> <br>
+        <input type="text" id="username">
+
+        <hr>
+
+        <h3>Click Event & preventDefault()</h3>
+        <input type="text" id="myInput" required> <br>
+        <button type="submit" id="btn">Submit</button>
+        <p id="texting"></p>
+
+        <hr>
+
+        <h3>Input Event</h3>
+        <input type="text" placeholder="Type your name..." id="nameInput">
+        <p id="output"></p>
+    </form>
+
+    <script>
+        let myInput = document.getElementById("username")
+        myInput.addEventListener("focus", function () {
+            myInput.style.backgroundColor = "yellow"
+        })
+        myInput.addEventListener("blur", function () {
+            myInput.style.backgroundColor = "white"
+        })
+
+        // ---------------------------------------------------------- //
+        let btn = document.getElementById("btn")
+        let textMsg = document.getElementById("texting")
+        btn.addEventListener("click", function (e) {
+            e.preventDefault()
+            textMsg.textContent = "Submitted Successfully..."
+        })
+
+        // ------------------------------------------------------- //
+        let nameInput = document.getElementById("nameInput")
+        let output = document.getElementById("output")
+        nameInput.addEventListener("input", function () {
+            output.textContent = "Hello, " + nameInput.value;
+        })
+
+    </script>
+</body>
+
+</html>
